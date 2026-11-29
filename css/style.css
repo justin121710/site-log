@@ -420,6 +420,12 @@ input[type=date]::-webkit-datetime-edit { padding: 0; margin: 0; line-height: 1;
 }
 .chip.sm { min-height: 32px; font-size: 13px; font-weight: 500; }
 
+/* 觸控螢幕上每個可點的東西至少 44×44（WCAG 2.5.5）；滑鼠操作時維持原本的尺寸 */
+@media (pointer: coarse) {
+  .icon-btn { min-width: 44px; height: 44px; }
+  #settings-btn, .btn.sm, .chip, .chip.sm { min-height: 44px; }
+}
+
 /* ---------- 未查證 / 已確認 ---------- */
 
 .ai-block {
@@ -531,6 +537,9 @@ dialog {
   color: var(--text);
 }
 dialog::backdrop { background: rgba(0, 0, 0, .55); }
+/* 對話框內捲到底不會帶動後面的頁面一起捲 */
+dialog { overscroll-behavior: contain; }
+dialog input[type=text] { margin-top: 4px; }
 dialog h2 { margin: 0 0 10px; font-size: 17px; }
 dialog menu { display: flex; gap: 10px; justify-content: flex-end; margin: 16px 0 0; padding: 0; }
 dialog pre {

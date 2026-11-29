@@ -282,7 +282,8 @@ export default async function laws() {
 
   box.addEventListener('input', debounce(run, 250));
   scopeSel.addEventListener('change', run);
-  box.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); box.blur(); run(); } });
+  // 注音／倉頡選字中的 Enter 是確認選字，不是送出（Safari 的 isComposing 在這時已是 false，要看 229）
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); box.blur(); run(); } });
 
   await run();
 

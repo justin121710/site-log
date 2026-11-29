@@ -3,7 +3,7 @@
 // 資料流：拍照／錄音 → 逐字稿（預設 iOS 鍵盤聽寫）→ 你按「AI 整理」才會有文字離開裝置。
 
 import {
-  el, append, setTitle, field, input, toast, confirmDialog, fmtDate, fmtTime,
+  el, append, setTitle, field, input, toast, confirmDialog, promptDialog, fmtDate, fmtTime,
   fmtDuration, today, debounce, flushActiveInput, setBack,
 } from '../ui.js';
 import {
@@ -480,7 +480,7 @@ export default async function entryView(params) {
       }
       const add = el('button', { class: 'chip sm', type: 'button' }, [icon('plus', { size: 15 }), '自訂']);
       add.addEventListener('click', async () => {
-        const name = prompt(`在「${c.name}」底下新增子項：`);
+        const name = await promptDialog(`在「${c.name}」底下新增子項`);
         const v = (name || '').trim();
         if (!v) return;
         if (!subtagTable[c.id]) subtagTable[c.id] = [];
@@ -777,7 +777,7 @@ async function openPhoto(m, entry, project, allowImageUpload, onChange) {
     const setAskLabel = (busy) => askBtn.replaceChildren(
       icon('sparkle', { size: 16 }), busy ? '詢問中…' : '問 AI 這張照片');
     askBtn.addEventListener('click', async () => {
-      const q = prompt('想問什麼？');
+      const q = await promptDialog('想問什麼？');
       if (!q) return;
       const ok = await confirmDialog({
         title: '要把這張照片上傳嗎？',

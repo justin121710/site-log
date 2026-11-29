@@ -68,6 +68,14 @@ GitHub：`justin121710/site-log`（public）
 
 ---
 
+## 瀏覽器支援政策（2026-11-29，依 Chrome Modern Web Guidance）
+
+**Browser Support:** iOS Safari 17 以上（主要使用環境：iPhone 加到主畫面）、最新兩版 Chrome／Edge。
+Baseline「Widely available」的功能直接用；較新的功能要先偵測支援、退回現行做法，退路程式 ≤ 20 行、不加外部相依。
+- 對話框一律用原生 `<dialog>`（`ui.js` 的 `confirmDialog()`、`promptDialog()`），不要再用 `prompt()`／`confirm()`／`alert()`。
+- 輸入框攔 Enter 時要排除選字中的 Enter（`e.isComposing || e.keyCode === 229`），否則注音確認選字就會送出。
+- 觸控螢幕上可點元素至少 44×44（`@media (pointer: coarse)`）。
+
 ## 架構
 
 ```

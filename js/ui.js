@@ -72,9 +72,25 @@ export function confirmDialog({ title, body = '', okLabel = '確定', danger = t
   const ok = document.getElementById('confirm-ok');
   ok.textContent = okLabel;
   ok.className = danger ? 'btn danger' : 'btn';
+  dlg.returnValue = '';
   dlg.showModal();
   return new Promise((resolve) => {
     dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once: true });
+  });
+}
+
+/** 取代 window.prompt()：同一套對話框外觀，Esc／返回手勢可取消。取消回傳 null。 */
+export function promptDialog(title, value = '') {
+  const dlg = document.getElementById('prompt-dialog');
+  document.getElementById('prompt-title').textContent = title;
+  const input = document.getElementById('prompt-input');
+  input.value = value;
+  dlg.returnValue = '';
+  document.getElementById('prompt-cancel').onclick = () => dlg.close('cancel');
+  dlg.showModal();
+  input.focus();
+  return new Promise((resolve) => {
+    dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok' ? input.value : null), { once: true });
   });
 }
 
